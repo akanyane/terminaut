@@ -17,18 +17,18 @@ export const stageLabel = (stage: string, lang: Lang) => STAGES[stage]?.[lang] ?
 let booting: Promise<KernelHandle> | null = null
 
 /**
- * Liga um único Debian por página. Fica fora do React porque o StrictMode monta
- * os componentes duas vezes em desenvolvimento, e cada montagem ligaria uma máquina.
+ * Boots a single Debian per page. It lives outside React because StrictMode mounts
+ * components twice in development, and each mount would boot a machine.
  */
 export function bootDebian(onProgress: (p: BootProgress) => void): Promise<KernelHandle> {
   booting ??= (async () => {
-    // O SDK tem 1,5 MB: carregado à parte, a página aparece antes dele
+    // The SDK is 1.5 MB: loaded separately, the page shows up before it
     const { checkSupport, createKernel } = await import('unkernel')
     const support = await checkSupport()
     if (!support.ok) {
       throw new Error(support.problems.join('; '))
     }
-    // Várias CPUs só funcionam numa página isolada (ver vite.config.ts)
+    // Several CPUs only work on a cross-origin isolated page (see vite.config.ts)
     const isolated = globalThis.crossOriginIsolated === true
     return createKernel({
       distro: new URL('/distros/debian.erofs', location.href).href,

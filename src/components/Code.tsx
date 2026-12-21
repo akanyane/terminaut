@@ -1,4 +1,4 @@
-/** Texto com marcação simples: `código`, **negrito** e *itálico*. */
+/** Text with light markup: `code`, **bold** and *italic*. */
 export function Code({ text }: { text: string }) {
   return text.split(/(`[^`]+`|\*\*[^*]+\*\*|\*[^*]+\*)/).map((part, i) => {
     if (part.startsWith('`')) return <code key={i}>{part.slice(1, -1)}</code>

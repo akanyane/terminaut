@@ -10,7 +10,7 @@ export function runScript(vm: KernelHandle, { script, as = 'user' }: Script) {
   return vm.exec('bash', ['-c', script], { user: as, timeout: 60_000 })
 }
 
-/** Deixa a máquina no estado inicial da lição. Se um passo falhar, lança o erro do próprio script. */
+/** Puts the machine in the lesson's starting state. If a step fails, throws the script's own error. */
 export async function setupLesson(vm: KernelHandle, lesson: Lesson) {
   for (const step of lesson.setup) {
     const { exitCode, stderr } = await runScript(vm, step)

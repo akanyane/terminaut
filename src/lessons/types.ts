@@ -4,7 +4,7 @@ export type RunAs = 'user' | 'root'
 
 export interface Script {
   script: string
-  /** Padrão: 'user', o aluno (uid 1000, home /home/user, com sudo). */
+  /** Default: 'user', the student (uid 1000, home /home/user, with sudo). */
   as?: RunAs
 }
 
@@ -12,14 +12,14 @@ export interface Check extends Script {
   label: Text
 }
 
-/** Um comando (ou símbolo do shell) explicado. */
+/** A command (or shell symbol), explained. */
 export interface Command {
   name: string
-  /** Quando o nome é uma sigla ou abreviação: de onde vem, em inglês ("make directory"). */
+  /** When the name is an abbreviation: what it stands for ("make directory"). */
   shortFor?: string
-  /** O que o nome quer dizer. Pode faltar em inglês, quando o nome já é uma palavra óbvia. */
+  /** What the name means. May be missing in English when the name is already a plain word. */
   gloss?: Partial<Text>
-  /** O que faz, numa frase. Trechos entre `crases` viram código. */
+  /** What it does, in one sentence. Text between `backticks` is shown as code. */
   summary: Text
   options?: { flag: string; meaning: Text }[]
   examples?: { code: string; meaning: Text }[]
@@ -27,7 +27,7 @@ export interface Command {
 
 export interface Task {
   text: Text
-  /** Por que fazer e como conferir sozinho. */
+  /** Why to do it and how to check it yourself. */
   detail?: Text
 }
 
@@ -44,9 +44,9 @@ export interface Lesson {
   commands: Command[]
   tasks: Task[]
   hints: Text[]
-  /** A solução comentada. É a mesma que o teste automático roda, então sempre funciona. */
+  /** The explained solution. The automated test runs exactly these commands, so it always works. */
   solution: Step[]
-  /** Roda ao abrir ou reiniciar a lição: deve deixar a máquina sempre no mesmo estado. */
+  /** Runs when the lesson is opened or restarted: must always leave the machine in the same state. */
   setup: Script[]
   checks: Check[]
 }

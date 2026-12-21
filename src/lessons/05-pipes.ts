@@ -13,8 +13,8 @@ export const pipes: Lesson = {
       en: 'The Unix philosophy: each program does one thing, and does it well. The power comes from combining them with the `|` pipe, like Lego bricks.',
     },
     {
-      pt: 'Logs são arquivos de texto onde os programas registram o que acontece. O arquivo `/var/log/acessos.log` tem os acessos a um site, um por linha. Cada linha começa com o IP do visitante. Veja o começo dele com `head /var/log/acessos.log`.',
-      en: 'Logs are text files where programs record what happens. `/var/log/acessos.log` has a website\'s visits, one per line. Each line starts with the visitor\'s IP. Look at the start of it with `head /var/log/acessos.log`.',
+      pt: 'Logs são arquivos de texto onde os programas registram o que acontece. O arquivo `/var/log/access.log` tem os acessos a um site, um por linha. Cada linha começa com o IP do visitante. Veja o começo dele com `head /var/log/access.log`.',
+      en: 'Logs are text files where programs record what happens. `/var/log/access.log` has a website\'s visits, one per line. Each line starts with the visitor\'s IP. Look at the start of it with `head /var/log/access.log`.',
     },
     {
       pt: 'Monte os comandos aos poucos: rode a primeira parte, veja a saída e só então acrescente o próximo `|`. É assim que se faz no dia a dia.',
@@ -27,7 +27,7 @@ export const pipes: Lesson = {
       gloss: { pt: 'em inglês, "cabeça" e "cauda"' },
       summary: { pt: 'Mostram o começo (cabeça) ou o fim (cauda) de um texto. O padrão é 10 linhas.', en: 'Show the start (head) or the end (tail) of a text. The default is 10 lines.' },
       options: [{ flag: '-n 3', meaning: { pt: 'Mostra 3 linhas. A forma curta `-3` também funciona.', en: 'Shows 3 lines. The short form `-3` works too.' } }],
-      examples: [{ code: 'tail -n 3 /var/log/acessos.log', meaning: { pt: 'As 3 últimas linhas do log.', en: 'The last 3 lines of the log.' } }],
+      examples: [{ code: 'tail -n 3 /var/log/access.log', meaning: { pt: 'As 3 últimas linhas do log.', en: 'The last 3 lines of the log.' } }],
     },
     {
       name: 'wc',
@@ -48,7 +48,7 @@ export const pipes: Lesson = {
         { flag: '-d " "', meaning: { pt: '*delimiter*: o caractere que separa as colunas (aqui, o espaço).', en: 'delimiter: the character that separates columns (here, a space).' } },
         { flag: '-f 1', meaning: { pt: '*fields*: quais colunas manter (aqui, a primeira).', en: 'fields: which columns to keep (here, the first).' } },
       ],
-      examples: [{ code: 'cut -d" " -f1 /var/log/acessos.log', meaning: { pt: 'Lista só os IPs, um por linha.', en: 'Lists only the IPs, one per line.' } }],
+      examples: [{ code: 'cut -d" " -f1 /var/log/access.log', meaning: { pt: 'Lista só os IPs, um por linha.', en: 'Lists only the IPs, one per line.' } }],
     },
     {
       name: 'sort',
@@ -82,7 +82,7 @@ export const pipes: Lesson = {
   ],
   tasks: [
     {
-      text: { pt: 'Conte quantas linhas tem o log e salve só o número em `~/linhas.txt`.', en: 'Count the lines in the log and save just the number in `~/linhas.txt`.' },
+      text: { pt: 'Conte quantas linhas tem o log e salve só o número em `~/lines.txt`.', en: 'Count the lines in the log and save just the number in `~/lines.txt`.' },
       detail: {
         pt: 'Cada linha é um acesso, então esse é o total de visitas. Atenção: `wc -l arquivo` também escreve o nome do arquivo, e o arquivo deve ter só o número.',
         en: 'Each line is one visit, so this is the total number of visits. Careful: `wc -l file` also prints the file name, and the file must hold only the number.',
@@ -97,19 +97,19 @@ export const pipes: Lesson = {
     },
   ],
   hints: [
-    { pt: 'Para a contagem: `wc -l < /var/log/acessos.log > ~/linhas.txt`.', en: 'For the count: `wc -l < /var/log/acessos.log > ~/linhas.txt`.' },
-    { pt: 'Comece por `cut -d" " -f1 /var/log/acessos.log | sort | uniq -c` e veja o que aparece.', en: 'Start with `cut -d" " -f1 /var/log/acessos.log | sort | uniq -c` and look at what comes out.' },
+    { pt: 'Para a contagem: `wc -l < /var/log/access.log > ~/lines.txt`.', en: 'For the count: `wc -l < /var/log/access.log > ~/lines.txt`.' },
+    { pt: 'Comece por `cut -d" " -f1 /var/log/access.log | sort | uniq -c` e veja o que aparece.', en: 'Start with `cut -d" " -f1 /var/log/access.log | sort | uniq -c` and look at what comes out.' },
     { pt: 'Depois do `uniq -c`, cada linha fica `quantidade IP`. Ordene com `sort -rn`, pegue a primeira com `head -1` e o IP com `awk \'{print $2}\'`.', en: 'After `uniq -c`, each line is `count IP`. Sort with `sort -rn`, take the first with `head -1` and the IP with `awk \'{print $2}\'`.' },
   ],
   solution: [
-    { code: 'head -3 /var/log/acessos.log', meaning: { pt: 'Olha o formato: o IP é a primeira coluna.', en: 'Looks at the format: the IP is the first column.' } },
-    { code: 'wc -l < /var/log/acessos.log > ~/linhas.txt', meaning: { pt: 'Conta as linhas e salva só o número.', en: 'Counts the lines and saves just the number.' } },
+    { code: 'head -3 /var/log/access.log', meaning: { pt: 'Olha o formato: o IP é a primeira coluna.', en: 'Looks at the format: the IP is the first column.' } },
+    { code: 'wc -l < /var/log/access.log > ~/lines.txt', meaning: { pt: 'Conta as linhas e salva só o número.', en: 'Counts the lines and saves just the number.' } },
     {
-      code: 'cut -d" " -f1 /var/log/acessos.log | sort | uniq -c | sort -rn | head -3',
+      code: 'cut -d" " -f1 /var/log/access.log | sort | uniq -c | sort -rn | head -3',
       meaning: { pt: 'Ranking dos IPs: quantas vezes cada um aparece, do maior para o menor.', en: 'Ranks the IPs: how many times each appears, largest first.' },
     },
     {
-      code: "cut -d\" \" -f1 /var/log/acessos.log | sort | uniq -c | sort -rn | head -1 | awk '{print $2}' > ~/ip.txt",
+      code: "cut -d\" \" -f1 /var/log/access.log | sort | uniq -c | sort -rn | head -1 | awk '{print $2}' > ~/ip.txt",
       meaning: { pt: 'Fica só com o primeiro, tira a contagem e salva o IP.', en: 'Keeps only the top one, drops the count and saves the IP.' },
     },
   ],
@@ -117,23 +117,23 @@ export const pipes: Lesson = {
     {
       as: 'root',
       script: [
-        'rm -f /home/user/linhas.txt /home/user/ip.txt',
+        'rm -f /home/user/lines.txt /home/user/ip.txt',
         `awk 'BEGIN {
           srand(7)
           split("192.168.0.10 10.0.0.42 172.16.5.3 10.0.0.7 192.168.0.99", ip, " ")
           split("12 37 25 30 18", n, " ")
-          split("/ /login /produtos /carrinho /admin", path, " ")
+          split("/ /login /products /cart /admin", path, " ")
           for (i = 1; i <= 5; i++) for (j = 0; j < n[i]; j++)
             printf "%06d %s - - \\"GET %s HTTP/1.1\\" %d\\n", int(rand() * 999999), ip[i], path[j % 5 + 1], (j % 9 ? 200 : 404)
-        }' | sort | cut -d" " -f2- > /var/log/acessos.log`,
-        'chmod 644 /var/log/acessos.log',
+        }' | sort | cut -d" " -f2- > /var/log/access.log`,
+        'chmod 644 /var/log/access.log',
       ].join('\n'),
     },
   ],
   checks: [
     {
-      label: { pt: 'linhas.txt tem o total de linhas', en: 'linhas.txt has the line count' },
-      script: 'test "$(tr -d " \\n" < ~/linhas.txt)" = "$(wc -l < /var/log/acessos.log)"',
+      label: { pt: 'lines.txt tem o total de linhas', en: 'lines.txt has the line count' },
+      script: 'test "$(tr -d " \\n" < ~/lines.txt)" = "$(wc -l < /var/log/access.log)"',
     },
     { label: { pt: 'ip.txt tem o IP que mais acessou', en: 'ip.txt has the top IP' }, script: 'test "$(tr -d " \\n" < ~/ip.txt)" = 10.0.0.42' },
   ],

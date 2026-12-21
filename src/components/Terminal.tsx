@@ -5,10 +5,10 @@ import { useEffect, useRef } from 'react'
 import type { KernelHandle, Pty } from 'unkernel'
 import { UI, type Lang } from '../i18n'
 
-/** Um terminal xterm.js ligado a um shell de login no Debian. Se o shell sair, abre outro. */
+/** An xterm.js terminal attached to a Debian login shell. If the shell exits, a new one opens. */
 export function Terminal({ vm, lang }: { vm: KernelHandle; lang: Lang }) {
   const ref = useRef<HTMLDivElement>(null)
-  // Num ref, para trocar o idioma sem reabrir o terminal
+  // In a ref, so switching language does not reopen the terminal
   const langRef = useRef(lang)
   useEffect(() => {
     langRef.current = lang
@@ -53,7 +53,7 @@ export function Terminal({ vm, lang }: { vm: KernelHandle; lang: Lang }) {
 
     const input = term.onData((data) => void pty?.write(data))
     const resize = term.onResize(({ cols, rows }) => pty?.resize(cols, rows))
-    // Ajusta no próximo quadro, para o redimensionamento não disparar o observer de novo
+    // Fit on the next frame, so the resize does not retrigger the observer
     let frame = 0
     const observer = new ResizeObserver(() => {
       cancelAnimationFrame(frame)

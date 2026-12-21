@@ -1,6 +1,6 @@
-// Copia os avisos de licença das dependências que vão para o navegador para
-// public/licenses/, onde a página "Licenças e créditos" aponta. Em .txt, para o
-// navegador mostrar em vez de baixar.
+// Copies the license notices of the dependencies shipped to the browser into
+// public/licenses/, where the "Licenses and credits" dialog links to them. As .txt,
+// so browsers display them instead of downloading.
 import { copyFile, mkdir } from 'node:fs/promises'
 
 const FILES: [string, string][] = [
@@ -10,10 +10,10 @@ const FILES: [string, string][] = [
   ['node_modules/@xterm/xterm/LICENSE', 'xterm-MIT.txt'],
   ['node_modules/@xterm/addon-fit/LICENSE', 'xterm-addon-fit-MIT.txt'],
   ['node_modules/react/LICENSE', 'react-MIT.txt'],
-  ['LICENSE', 'terminauta-MIT.txt'],
-  ['LICENSE-CONTENT.md', 'terminauta-lessons-CC-BY-SA-4.0.txt'],
+  ['LICENSE', 'terminaut-MIT.txt'],
+  ['LICENSE-CONTENT.md', 'terminaut-lessons-CC-BY-SA-4.0.txt'],
 ]
 
 await mkdir('public/licenses', { recursive: true })
 await Promise.all(FILES.map(([from, to]) => copyFile(from, `public/licenses/${to}`)))
-console.log(`Licenças copiadas para public/licenses/ (${FILES.length} arquivos)`)
+console.log(`Copied ${FILES.length} license files to public/licenses/`)

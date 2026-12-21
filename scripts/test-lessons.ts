@@ -1,6 +1,6 @@
-// Valida as lições num Debian de verdade (o mesmo do navegador, rodando no Node):
-// a preparação funciona, as verificações reprovam antes e aprovam depois da
-// solução comentada da própria lição, e reiniciar a lição volta tudo ao começo.
+// Validates the lessons on a real Debian (the same one the browser runs, here in Node):
+// setup works, the checks fail before and pass after the lesson's own explained
+// solution, and restarting the lesson brings everything back to the start.
 //   node scripts/test-lessons.ts
 import { createKernel } from 'unkernel'
 import { LESSONS } from '../src/lessons/index.ts'
@@ -8,7 +8,7 @@ import { checkLesson, runScript, setupLesson } from '../src/runner.ts'
 
 const started = Date.now()
 const vm = await createKernel({ distro: 'public/distros/debian.erofs' })
-console.log(`Debian no ar em ${((Date.now() - started) / 1000).toFixed(1)} s\n`)
+console.log(`Debian up in ${((Date.now() - started) / 1000).toFixed(1)} s\n`)
 
 let failures = 0
 const fail = (msg: string) => {
@@ -17,24 +17,25 @@ const fail = (msg: string) => {
 }
 
 for (const lesson of LESSONS) {
-  console.log(`▸ ${lesson.title.pt} / ${lesson.title.en}`)
-  if (!lesson.title.en || lesson.intro.some((p) => !p.pt || !p.en)) fail('texto faltando em algum idioma')
+  console.log(`▸ ${lesson.title.en}`)
+  const texts = [lesson.title, lesson.goal, ...lesson.intro, ...lesson.hints, ...lesson.tasks.map((t) => t.text)]
+  if (texts.some((t) => !t.pt || !t.en)) fail('text missing in one of the languages')
   try {
-    for (const round of ['primeira vez', 'reiniciada']) {
+    for (const round of ['first run', 'restarted']) {
       await setupLesson(vm, lesson)
       for (const r of (await checkLesson(vm, lesson)).filter((r) => r.ok)) {
-        fail(`(${round}) passou antes da solução: ${r.check.label.pt}`)
+        fail(`(${round}) passed before the solution: ${r.check.label.en}`)
       }
 
-      // A solução comentada, como o aluno digitaria: um comando por vez, parando no primeiro erro
+      // The explained solution, as a student would type it: one command at a time, stopping at the first error
       const solution = ['set -e', ...lesson.solution.map((s) => s.code), 'sleep 0.5'].join('\n')
       const run = await runScript(vm, { script: solution })
-      if (run.exitCode !== 0) fail(`(${round}) a solução saiu com ${run.exitCode}: ${run.stderr.trim()}`)
-      if (round === 'primeira vez') console.log(run.stdout.trim().split('\n').map((l) => `    │ ${l}`).join('\n'))
+      if (run.exitCode !== 0) fail(`(${round}) the solution exited with ${run.exitCode}: ${run.stderr.trim()}`)
+      if (round === 'first run') console.log(run.stdout.trim().split('\n').map((l) => `    │ ${l}`).join('\n'))
 
       for (const r of await checkLesson(vm, lesson)) {
-        if (r.ok) console.log(`  ✓ (${round}) ${r.check.label.pt}`)
-        else fail(`(${round}) não passou com a solução: ${r.check.label.pt}`)
+        if (r.ok) console.log(`  ✓ (${round}) ${r.check.label.en}`)
+        else fail(`(${round}) did not pass with the solution: ${r.check.label.en}`)
       }
     }
   } catch (err) {
@@ -43,5 +44,5 @@ for (const lesson of LESSONS) {
 }
 
 await vm.exec('poweroff', [], { user: 'root' }).catch(() => {})
-console.log(failures ? `\n${failures} falha(s)` : '\nTodas as lições passaram')
+console.log(failures ? `\n${failures} failure(s)` : '\nAll lessons passed')
 process.exit(failures ? 1 : 0)

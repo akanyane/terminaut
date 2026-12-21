@@ -1,9 +1,9 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
-// O kernel usa SharedArrayBuffer (várias CPUs em Web Workers), que o navegador
-// só libera em páginas "cross-origin isolated". Em produção, o host precisa
-// mandar estes mesmos dois cabeçalhos.
+// The kernel uses SharedArrayBuffer (several CPUs in Web Workers), which browsers
+// only allow on "cross-origin isolated" pages. In production, the host must send
+// these same two headers.
 const isolation = {
   'Cross-Origin-Opener-Policy': 'same-origin',
   'Cross-Origin-Embedder-Policy': 'require-corp',

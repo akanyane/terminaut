@@ -76,7 +76,7 @@ button.primary { background: var(--accent); color: var(--accent-ink); border-col
   flex-direction: column;
   gap: 1.25rem;
 }
-/* min-height: 0 impede que o conteúdo do terminal estique a linha do grid */
+/* min-height: 0 keeps the terminal's content from stretching the grid row */
 .screen { grid-area: screen; min-width: 0; min-height: 0; overflow: hidden; background: #0d1117; }
 
 @media (max-width: 52rem) {
@@ -90,7 +90,7 @@ button.primary { background: var(--accent); color: var(--accent-ink); border-col
   .lang { margin-left: auto; }
 }
 
-/* Lista de lições */
+/* Lesson list */
 .lesson-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.25rem; }
 .lesson-list button {
   width: 100%;
@@ -114,7 +114,7 @@ button.primary { background: var(--accent); color: var(--accent-ink); border-col
 }
 .lesson-list button[aria-current] .dot { border-color: var(--accent); color: var(--accent); }
 
-/* Lição */
+/* Lesson */
 .lesson {
   display: flex;
   flex-direction: column;
@@ -140,7 +140,7 @@ button.primary { background: var(--accent); color: var(--accent-ink); border-col
 .goal strong { color: var(--text); }
 .intro { display: grid; gap: 0.65rem; }
 
-/* Cartões de comando */
+/* Command cards */
 .commands { display: grid; gap: 0.5rem; margin-top: 0.6rem; }
 .command { border: 1px solid var(--line); border-radius: 10px; background: var(--bg); }
 .command summary {
@@ -164,7 +164,7 @@ button.primary { background: var(--accent); color: var(--accent-ink); border-col
 pre { margin: 0; overflow-x: auto; }
 pre code { display: block; padding: 0.4rem 0.6rem; background: var(--code-bg); border-radius: 6px; }
 
-/* Missão */
+/* Mission */
 .mission { display: grid; gap: 0.75rem; padding-top: 1rem; border-top: 1px solid var(--line); }
 .tasks { margin: 0; padding-left: 1.35rem; display: grid; gap: 0.75rem; }
 .tasks li::marker { color: var(--accent); font-weight: 600; }
@@ -185,9 +185,9 @@ pre code { display: block; padding: 0.4rem 0.6rem; background: var(--code-bg); b
 .error { color: var(--danger); }
 .footnote { font-size: 0.8rem; color: var(--muted); }
 
-/* Terminal e tela de boot */
-/* Não use .terminal: o xterm já usa essa classe no elemento dele */
-/* minmax(0, 1fr): sem isso a coluna cresce junto com o xterm e o terminal passa da tela */
+/* Terminal and boot screen */
+/* Do not use .terminal: xterm already uses that class on its own element */
+/* minmax(0, 1fr): without it the column grows with xterm and the terminal overflows the screen */
 .screen-inner { height: 100%; display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); }
 .term-host { min-height: 0; padding: 0.75rem; }
 .shortcuts { padding: 0.5rem 0.75rem; font-size: 0.8rem; color: var(--muted); border-top: 1px solid var(--line); }
@@ -203,7 +203,7 @@ pre code { display: block; padding: 0.4rem 0.6rem; background: var(--code-bg); b
 @keyframes spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 3s; } }
 
-/* Licenças e créditos */
+/* Licenses and credits */
 button.link { padding: 0; border: 0; color: var(--accent); text-decoration: underline; font-size: inherit; }
 .credits {
   max-width: min(40rem, 92vw);

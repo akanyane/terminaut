@@ -1,7 +1,7 @@
 import type { Lesson } from './types.ts'
 
-export const pacotes: Lesson = {
-  id: 'pacotes',
+export const packages: Lesson = {
+  id: 'packages',
   title: { pt: 'Pacotes do Debian', en: 'Debian packages' },
   goal: {
     pt: 'Entender o que são pacotes e consultar os que estão instalados com o `dpkg`.',
@@ -52,7 +52,7 @@ export const pacotes: Lesson = {
       shortFor: 'grep, count',
       gloss: { pt: 'grep, contar' },
       summary: { pt: 'Em vez de mostrar as linhas que combinam, mostra quantas são.', en: 'Instead of printing the matching lines, prints how many there are.' },
-      examples: [{ code: 'grep -c erro log.txt', meaning: { pt: 'Quantas linhas têm "erro".', en: 'How many lines contain "erro".' } }],
+      examples: [{ code: 'grep -c error log.txt', meaning: { pt: 'Quantas linhas têm "error".', en: 'How many lines contain "error".' } }],
     },
     {
       name: '^',
@@ -66,7 +66,7 @@ export const pacotes: Lesson = {
   ],
   tasks: [
     {
-      text: { pt: 'Descubra de qual pacote veio o arquivo `/usr/bin/find` e salve o nome do pacote em `~/pacote.txt`.', en: 'Find which package the file `/usr/bin/find` came from and save the package name in `~/pacote.txt`.' },
+      text: { pt: 'Descubra de qual pacote veio o arquivo `/usr/bin/find` e salve o nome do pacote em `~/package.txt`.', en: 'Find which package the file `/usr/bin/find` came from and save the package name in `~/package.txt`.' },
       detail: {
         pt: 'O `find` é o comando que procura arquivos. O nome do pacote não é "find": é isso que você vai descobrir. Salve só o nome do pacote, sem o `: /usr/bin/find`.',
         en: '`find` is the command that searches for files. Its package is not called "find": that is what you will find out. Save only the package name, without the `: /usr/bin/find`.',
@@ -87,15 +87,15 @@ export const pacotes: Lesson = {
   ],
   solution: [
     { code: 'dpkg -S /usr/bin/find', meaning: { pt: 'Mostra `findutils: /usr/bin/find`.', en: 'Prints `findutils: /usr/bin/find`.' } },
-    { code: 'dpkg -S /usr/bin/find | cut -d: -f1 > ~/pacote.txt', meaning: { pt: 'Corta no `:` e salva só o pacote.', en: 'Cuts at `:` and saves just the package.' } },
+    { code: 'dpkg -S /usr/bin/find | cut -d: -f1 > ~/package.txt', meaning: { pt: 'Corta no `:` e salva só o pacote.', en: 'Cuts at `:` and saves just the package.' } },
     { code: 'dpkg -l | head', meaning: { pt: 'Olha o formato: cabeçalho e depois linhas com `ii`.', en: 'Looks at the format: a header, then lines with `ii`.' } },
     { code: 'dpkg -l | grep -c "^ii" > ~/total.txt', meaning: { pt: 'Conta só os pacotes instalados e salva.', en: 'Counts only installed packages and saves it.' } },
   ],
-  setup: [{ script: 'rm -f ~/pacote.txt ~/total.txt' }],
+  setup: [{ script: 'rm -f ~/package.txt ~/total.txt' }],
   checks: [
     {
-      label: { pt: 'pacote.txt tem o pacote do find', en: 'pacote.txt has find\'s package' },
-      script: 'test "$(tr -d " \\n" < ~/pacote.txt)" = "$(dpkg -S /usr/bin/find | cut -d: -f1)"',
+      label: { pt: 'package.txt tem o pacote do find', en: 'package.txt has find\'s package' },
+      script: 'test "$(tr -d " \\n" < ~/package.txt)" = "$(dpkg -S /usr/bin/find | cut -d: -f1)"',
     },
     {
       label: { pt: 'total.txt tem o número de pacotes', en: 'total.txt has the package count' },

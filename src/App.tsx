@@ -51,7 +51,7 @@ export default function App() {
     }
   }, [])
 
-  // A lição aberta quando a máquina terminar de ligar (o aluno pode trocar durante o boot)
+  // The lesson that is open when the machine finishes booting (the student may switch during boot)
   const lessonRef = useRef(lesson)
   useEffect(() => {
     lessonRef.current = lesson
@@ -82,7 +82,7 @@ export default function App() {
     }
   }
 
-  // Cada lição é preparada na primeira vez que é aberta
+  // Each lesson is prepared the first time it is opened
   const goTo = (id: string) => {
     setError(null)
     open(id)
@@ -96,7 +96,7 @@ export default function App() {
   return (
     <div className="app">
       <header className="topbar">
-        <h1><span aria-hidden>🐧</span> Terminauta</h1>
+        <h1><span aria-hidden>🐧</span> Terminaut</h1>
         <p className="muted">{t(UI.progress, lang, { done: done.size, total: LESSONS.length })}</p>
         <p className={`machine ${boot.status}`} role="status">
           {boot.status === 'booting' && `${stageLabel(boot.stage, lang)}…`}

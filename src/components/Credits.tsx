@@ -15,13 +15,13 @@ interface Item {
 const CONTENT: Record<Lang, { title: string; intro: string; items: Item[]; trademarks: string; close: string }> = {
   pt: {
     title: 'Licenças e créditos',
-    intro: 'O Terminauta é um projeto independente e de código aberto. Ele não é afiliado nem endossado pelo unkernel, pelo Debian ou pela Linux Foundation.',
+    intro: 'O Terminaut é um projeto independente e de código aberto. Ele não é afiliado nem endossado pelo unkernel, pelo Debian ou pela Linux Foundation.',
     items: [
       {
-        name: 'Terminauta',
+        name: 'Terminaut',
         url: 'https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br',
         text: 'O código está sob a licença MIT. As lições (`src/lessons/`) estão sob CC BY-SA 4.0: pode copiar, adaptar e traduzir, dando o crédito e mantendo a mesma licença.',
-        files: [['Licença do código (MIT)', '/licenses/terminauta-MIT.txt'], ['Licença das lições (CC BY-SA 4.0)', '/licenses/terminauta-lessons-CC-BY-SA-4.0.txt']],
+        files: [['Licença do código (MIT)', '/licenses/terminaut-MIT.txt'], ['Licença das lições (CC BY-SA 4.0)', '/licenses/terminaut-lessons-CC-BY-SA-4.0.txt']],
       },
       {
         name: 'unkernel',
@@ -52,13 +52,13 @@ const CONTENT: Record<Lang, { title: string; intro: string; items: Item[]; trade
   },
   en: {
     title: 'Licenses and credits',
-    intro: 'Terminauta is an independent, open source project. It is not affiliated with or endorsed by unkernel, Debian or the Linux Foundation.',
+    intro: 'Terminaut is an independent, open source project. It is not affiliated with or endorsed by unkernel, Debian or the Linux Foundation.',
     items: [
       {
-        name: 'Terminauta',
+        name: 'Terminaut',
         url: 'https://creativecommons.org/licenses/by-sa/4.0/',
         text: 'The code is under the MIT license. The lessons (`src/lessons/`) are under CC BY-SA 4.0: you may copy, adapt and translate them, giving credit and keeping the same license.',
-        files: [['Code license (MIT)', '/licenses/terminauta-MIT.txt'], ['Lesson license (CC BY-SA 4.0)', '/licenses/terminauta-lessons-CC-BY-SA-4.0.txt']],
+        files: [['Code license (MIT)', '/licenses/terminaut-MIT.txt'], ['Lesson license (CC BY-SA 4.0)', '/licenses/terminaut-lessons-CC-BY-SA-4.0.txt']],
       },
       {
         name: 'unkernel',

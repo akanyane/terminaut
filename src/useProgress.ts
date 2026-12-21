@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-const KEY = 'terminauta:progress'
+const KEY = 'terminaut:progress'
 
 interface Progress {
   current: string
@@ -12,12 +12,12 @@ function load(fallback: string): Progress {
     const saved = JSON.parse(localStorage.getItem(KEY) ?? '') as Progress
     if (typeof saved.current === 'string' && Array.isArray(saved.done)) return saved
   } catch {
-    // nada salvo ainda, ou salvo num formato antigo
+    // nothing saved yet, or saved in an old format
   }
   return { current: fallback, done: [] }
 }
 
-/** Lição atual e lições concluídas, guardadas no navegador. */
+/** The current lesson and the completed ones, saved in the browser. */
 export function useProgress(firstLesson: string) {
   const [progress, setProgress] = useState(() => load(firstLesson))
 

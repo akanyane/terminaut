@@ -1,7 +1,7 @@
 import type { Lesson } from './types.ts'
 
-export const processos: Lesson = {
-  id: 'processos',
+export const processes: Lesson = {
+  id: 'processes',
   title: { pt: 'Processos', en: 'Processes' },
   goal: {
     pt: 'Listar os programas em execução, achar o PID de um deles e encerrá-lo com um sinal.',
@@ -17,8 +17,8 @@ export const processos: Lesson = {
       en: 'To stop a process, you send it a **signal** with `kill`. Despite the name, the default signal (`TERM`, for terminate) is a polite request to exit. If the program does not obey, there is `KILL` (`-9`), which the system enforces.',
     },
     {
-      pt: 'A situação: alguém deixou rodando nesta máquina um processo suspeito chamado `minerador`. Encontre e encerre.',
-      en: 'The situation: someone left a suspicious process called `minerador` ("miner") running on this machine. Find it and stop it.',
+      pt: 'A situação: alguém deixou rodando nesta máquina um processo suspeito chamado `miner`. Encontre e encerre.',
+      en: 'The situation: someone left a suspicious process called `miner` running on this machine. Find it and stop it.',
     },
   ],
   commands: [
@@ -45,7 +45,7 @@ export const processos: Lesson = {
       shortFor: 'global regular expression print',
       gloss: { pt: 'buscar um padrão no texto todo e mostrar' },
       summary: { pt: 'Filtra texto: mostra só as linhas que contêm um padrão.', en: 'Filters text: shows only the lines that contain a pattern.' },
-      examples: [{ code: 'grep erro log.txt', meaning: { pt: 'Mostra as linhas de `log.txt` que têm "erro".', en: 'Shows the lines of `log.txt` containing "erro".' } }],
+      examples: [{ code: 'grep error log.txt', meaning: { pt: 'Mostra as linhas de `log.txt` que têm "error".', en: 'Shows the lines of `log.txt` containing "error".' } }],
     },
     {
       name: 'pgrep',
@@ -70,50 +70,50 @@ export const processos: Lesson = {
   ],
   tasks: [
     {
-      text: { pt: 'Descubra o PID do processo `minerador` e salve só o número em `~/pid.txt`.', en: 'Find the PID of the `minerador` process and save just the number in `~/pid.txt`.' },
+      text: { pt: 'Descubra o PID do processo `miner` e salve só o número em `~/pid.txt`.', en: 'Find the PID of the `miner` process and save just the number in `~/pid.txt`.' },
       detail: {
-        pt: 'Primeiro, olhe a lista com `ps aux` e ache a linha do minerador. Depois, pegue só o número e mande para o arquivo com `>`, que você viu na lição 1. Confira com `cat ~/pid.txt`: deve ter só o número, nada mais.',
+        pt: 'Primeiro, olhe a lista com `ps aux` e ache a linha do miner. Depois, pegue só o número e mande para o arquivo com `>`, que você viu na lição 1. Confira com `cat ~/pid.txt`: deve ter só o número, nada mais.',
         en: 'First look at the list with `ps aux` and find the miner\'s line. Then get just the number and send it to the file with `>`, from lesson 1. Check with `cat ~/pid.txt`: it should hold only the number.',
       },
     },
     {
       text: { pt: 'Encerre o processo.', en: 'Stop the process.' },
       detail: {
-        pt: 'Depois, `pgrep minerador` não deve mostrar nada. Ele é do seu usuário, então não precisa de `sudo`.',
-        en: 'Afterwards, `pgrep minerador` should print nothing. It belongs to your user, so you do not need `sudo`.',
+        pt: 'Depois, `pgrep miner` não deve mostrar nada. Ele é do seu usuário, então não precisa de `sudo`.',
+        en: 'Afterwards, `pgrep miner` should print nothing. It belongs to your user, so you do not need `sudo`.',
       },
     },
   ],
   hints: [
-    { pt: '`ps aux | grep minerador` mostra a linha do processo. O PID é a segunda coluna.', en: '`ps aux | grep minerador` shows the process line. The PID is the second column.' },
+    { pt: '`ps aux | grep miner` mostra a linha do processo. O PID é a segunda coluna.', en: '`ps aux | grep miner` shows the process line. The PID is the second column.' },
     { pt: 'O `grep` costuma aparecer na própria lista, porque ele também é um processo. Ignore essa linha.', en: 'The `grep` itself usually shows up in the list, since it is a process too. Ignore that line.' },
-    { pt: '`pgrep minerador > ~/pid.txt` salva o PID direto no arquivo.', en: '`pgrep minerador > ~/pid.txt` saves the PID straight into the file.' },
+    { pt: '`pgrep miner > ~/pid.txt` salva o PID direto no arquivo.', en: '`pgrep miner > ~/pid.txt` saves the PID straight into the file.' },
   ],
   solution: [
-    { code: 'ps aux | grep minerador', meaning: { pt: 'Encontra o processo. O PID é a segunda coluna.', en: 'Finds the process. The PID is the second column.' } },
-    { code: 'pgrep minerador > ~/pid.txt', meaning: { pt: 'Salva só o PID no arquivo.', en: 'Saves just the PID to the file.' } },
+    { code: 'ps aux | grep miner', meaning: { pt: 'Encontra o processo. O PID é a segunda coluna.', en: 'Finds the process. The PID is the second column.' } },
+    { code: 'pgrep miner > ~/pid.txt', meaning: { pt: 'Salva só o PID no arquivo.', en: 'Saves just the PID to the file.' } },
     { code: 'cat ~/pid.txt', meaning: { pt: 'Confere o número salvo.', en: 'Checks the saved number.' } },
     { code: 'kill $(cat ~/pid.txt)', meaning: { pt: 'Encerra o processo com esse PID.', en: 'Stops the process with that PID.' } },
-    { code: 'ps aux | grep minerador', meaning: { pt: 'Confere: agora só sobra a linha do próprio `grep`.', en: 'Checks: only the `grep` line itself is left.' } },
+    { code: 'ps aux | grep miner', meaning: { pt: 'Confere: agora só sobra a linha do próprio `grep`.', en: 'Checks: only the `grep` line itself is left.' } },
   ],
   setup: [
     {
       as: 'root',
       script: [
-        'pkill -x minerador; rm -f /home/user/pid.txt',
-        "printf '#!/bin/sh\\nwhile true; do sleep 5; done\\n' > /usr/local/bin/minerador",
-        'chmod 755 /usr/local/bin/minerador',
+        'pkill -x miner; rm -f /home/user/pid.txt',
+        "printf '#!/bin/sh\\nwhile true; do sleep 5; done\\n' > /usr/local/bin/miner",
+        'chmod 755 /usr/local/bin/miner',
       ].join('\n'),
     },
-    { script: 'setsid -f minerador >/dev/null 2>&1 </dev/null' },
-    { as: 'root', script: 'sleep 0.3; pgrep -x minerador > /root/minerador.pid' },
+    { script: 'setsid -f miner >/dev/null 2>&1 </dev/null' },
+    { as: 'root', script: 'sleep 0.3; pgrep -x miner > /root/miner.pid' },
   ],
   checks: [
     {
       as: 'root',
       label: { pt: 'pid.txt tem o PID certo', en: 'pid.txt has the right PID' },
-      script: 'test "$(tr -d " \\n" < /home/user/pid.txt)" = "$(cat /root/minerador.pid)"',
+      script: 'test "$(tr -d " \\n" < /home/user/pid.txt)" = "$(cat /root/miner.pid)"',
     },
-    { label: { pt: 'O minerador foi encerrado', en: 'The miner was stopped' }, script: '! pgrep -x minerador' },
+    { label: { pt: 'O miner foi encerrado', en: 'The miner was stopped' }, script: '! pgrep -x miner' },
   ],
 }

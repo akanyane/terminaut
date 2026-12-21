@@ -1,7 +1,7 @@
 import type { Lesson } from './types.ts'
 
-export const arquivos: Lesson = {
-  id: 'arquivos',
+export const files: Lesson = {
+  id: 'files',
   title: { pt: 'Navegando e criando arquivos', en: 'Navigating and creating files' },
   goal: {
     pt: 'Se localizar no sistema de arquivos, criar pastas e arquivos, escrever texto neles e fazer cópias.',
@@ -63,7 +63,7 @@ export const arquivos: Lesson = {
         { flag: '-p', meaning: { pt: '*parents*: cria também as pastas do caminho que ainda não existem, e não reclama se a pasta já existir.', en: 'parents: also creates the missing folders along the path, and does not complain if the folder already exists.' } },
       ],
       examples: [
-        { code: 'mkdir fotos', meaning: { pt: 'Cria a pasta `fotos` dentro da pasta atual.', en: 'Creates `fotos` inside the current folder.' } },
+        { code: 'mkdir photos', meaning: { pt: 'Cria a pasta `photos` dentro da pasta atual.', en: 'Creates `photos` inside the current folder.' } },
         { code: 'mkdir -p a/b/c', meaning: { pt: 'Cria `a`, `a/b` e `a/b/c` de uma vez.', en: 'Creates `a`, `a/b` and `a/b/c` in one go.' } },
       ],
     },
@@ -71,7 +71,7 @@ export const arquivos: Lesson = {
       name: 'echo',
       gloss: { pt: 'em inglês, "eco"' },
       summary: { pt: 'Repete na tela o texto que você passar, como um eco.', en: 'Prints back the text you give it, like an echo.' },
-      examples: [{ code: 'echo "Oi"', meaning: { pt: 'Mostra `Oi`. As aspas mantêm o texto junto, com espaços e vírgulas.', en: 'Prints `Oi`. The quotes keep the text together, spaces and commas included.' } }],
+      examples: [{ code: 'echo "Hi"', meaning: { pt: 'Mostra `Hi`. As aspas mantêm o texto junto, com espaços e vírgulas.', en: 'Prints `Hi`. The quotes keep the text together, spaces and commas included.' } }],
     },
     {
       name: '>',
@@ -81,8 +81,8 @@ export const arquivos: Lesson = {
         en: 'Sends a command\'s output to a file instead of the screen. Creates the file, or **erases its contents** if it already exists. Use `>>` to append to the end.',
       },
       examples: [
-        { code: 'echo "Oi" > nota.txt', meaning: { pt: 'Cria `nota.txt` contendo `Oi`.', en: 'Creates `nota.txt` containing `Oi`.' } },
-        { code: 'echo "mais" >> nota.txt', meaning: { pt: 'Acrescenta uma linha sem apagar a anterior.', en: 'Adds a line without erasing the previous one.' } },
+        { code: 'echo "Hi" > note.txt', meaning: { pt: 'Cria `note.txt` contendo `Hi`.', en: 'Creates `note.txt` containing `Hi`.' } },
+        { code: 'echo "mais" >> note.txt', meaning: { pt: 'Acrescenta uma linha sem apagar a anterior.', en: 'Adds a line without erasing the previous one.' } },
       ],
     },
     {
@@ -90,7 +90,7 @@ export const arquivos: Lesson = {
       shortFor: 'concatenate',
       gloss: { pt: 'concatenar, juntar' },
       summary: { pt: 'Mostra o conteúdo de arquivos. O nome vem de juntar (concatenar) vários arquivos em sequência.', en: 'Prints the contents of files. The name comes from joining (concatenating) several files in sequence.' },
-      examples: [{ code: 'cat nota.txt', meaning: { pt: 'Mostra o que está escrito em `nota.txt`.', en: 'Prints what is written in `nota.txt`.' } }],
+      examples: [{ code: 'cat note.txt', meaning: { pt: 'Mostra o que está escrito em `note.txt`.', en: 'Prints what is written in `note.txt`.' } }],
     },
     {
       name: 'cp',
@@ -98,48 +98,48 @@ export const arquivos: Lesson = {
       gloss: { pt: 'copiar' },
       summary: { pt: 'Copia arquivos: `cp origem destino`.', en: 'Copies files: `cp source destination`.' },
       options: [{ flag: '-r', meaning: { pt: '*recursive*: copia pastas inteiras, com tudo dentro.', en: 'recursive: copies whole folders, with everything inside.' } }],
-      examples: [{ code: 'cp nota.txt nota-backup.txt', meaning: { pt: 'Cria uma cópia com outro nome.', en: 'Makes a copy with another name.' } }],
+      examples: [{ code: 'cp note.txt note-backup.txt', meaning: { pt: 'Cria uma cópia com outro nome.', en: 'Makes a copy with another name.' } }],
     },
   ],
   tasks: [
     {
-      text: { pt: 'Crie a pasta `~/projetos/site`.', en: 'Create the folder `~/projetos/site`.' },
+      text: { pt: 'Crie a pasta `~/projects/site`.', en: 'Create the folder `~/projects/site`.' },
       detail: {
-        pt: 'A pasta `projetos` ainda não existe, então é preciso criar as duas: `projetos` e, dentro dela, `site`. Dá para fazer com dois `mkdir` ou com um só, usando a opção certa. Confira com `ls ~/projetos`.',
-        en: 'The `projetos` folder does not exist yet, so you need to create both: `projetos` and, inside it, `site`. You can use two `mkdir` commands, or one with the right option. Check with `ls ~/projetos`.',
+        pt: 'A pasta `projects` ainda não existe, então é preciso criar as duas: `projects` e, dentro dela, `site`. Dá para fazer com dois `mkdir` ou com um só, usando a opção certa. Confira com `ls ~/projects`.',
+        en: 'The `projects` folder does not exist yet, so you need to create both: `projects` and, inside it, `site`. You can use two `mkdir` commands, or one with the right option. Check with `ls ~/projects`.',
       },
     },
     {
-      text: { pt: 'Dentro dela, crie o arquivo `index.html` com o texto `Ola, Linux`.', en: 'Inside it, create the file `index.html` containing the text `Ola, Linux`.' },
+      text: { pt: 'Dentro dela, crie o arquivo `index.html` com o texto `Hello, Linux`.', en: 'Inside it, create the file `index.html` containing the text `Hello, Linux`.' },
       detail: {
-        pt: 'Você não precisa de um editor: o `echo` com o `>` escreve o texto direto num arquivo novo. Escreva sem acento, exatamente como está. Confira com `cat`.',
+        pt: 'Você não precisa de um editor: o `echo` com o `>` escreve o texto direto num arquivo novo. Escreva exatamente como está. Confira com `cat`.',
         en: 'You do not need an editor: `echo` with `>` writes the text straight into a new file. Type it exactly as shown. Check it with `cat`.',
       },
     },
     {
-      text: { pt: 'Faça uma cópia desse arquivo chamada `copia.html`, na mesma pasta.', en: 'Make a copy of that file named `copia.html`, in the same folder.' },
+      text: { pt: 'Faça uma cópia desse arquivo chamada `copy.html`, na mesma pasta.', en: 'Make a copy of that file named `copy.html`, in the same folder.' },
       detail: {
-        pt: 'No fim, `ls -l ~/projetos/site` deve mostrar os dois arquivos com o mesmo tamanho.',
-        en: 'In the end, `ls -l ~/projetos/site` should show both files with the same size.',
+        pt: 'No fim, `ls -l ~/projects/site` deve mostrar os dois arquivos com o mesmo tamanho.',
+        en: 'In the end, `ls -l ~/projects/site` should show both files with the same size.',
       },
     },
   ],
   hints: [
-    { pt: 'Para criar as duas pastas de uma vez: `mkdir -p ~/projetos/site`.', en: 'To create both folders at once: `mkdir -p ~/projetos/site`.' },
-    { pt: 'Entre na pasta com `cd ~/projetos/site`. Assim os próximos comandos podem usar só o nome dos arquivos.', en: 'Move into the folder with `cd ~/projetos/site`. Then the next commands can use just the file names.' },
+    { pt: 'Para criar as duas pastas de uma vez: `mkdir -p ~/projects/site`.', en: 'To create both folders at once: `mkdir -p ~/projects/site`.' },
+    { pt: 'Entre na pasta com `cd ~/projects/site`. Assim os próximos comandos podem usar só o nome dos arquivos.', en: 'Move into the folder with `cd ~/projects/site`. Then the next commands can use just the file names.' },
     { pt: 'Erro "No such file or directory" quase sempre é um nome ou caminho digitado errado. Use Tab para completar.', en: 'A "No such file or directory" error is almost always a mistyped name or path. Use Tab to complete.' },
   ],
   solution: [
-    { code: 'mkdir -p ~/projetos/site', meaning: { pt: 'Cria `projetos` e `site` de uma vez.', en: 'Creates `projetos` and `site` at once.' } },
-    { code: 'cd ~/projetos/site', meaning: { pt: 'Entra na pasta nova.', en: 'Moves into the new folder.' } },
-    { code: 'echo "Ola, Linux" > index.html', meaning: { pt: 'Escreve o texto num arquivo novo.', en: 'Writes the text into a new file.' } },
-    { code: 'cp index.html copia.html', meaning: { pt: 'Copia o arquivo.', en: 'Copies the file.' } },
+    { code: 'mkdir -p ~/projects/site', meaning: { pt: 'Cria `projects` e `site` de uma vez.', en: 'Creates `projects` and `site` at once.' } },
+    { code: 'cd ~/projects/site', meaning: { pt: 'Entra na pasta nova.', en: 'Moves into the new folder.' } },
+    { code: 'echo "Hello, Linux" > index.html', meaning: { pt: 'Escreve o texto num arquivo novo.', en: 'Writes the text into a new file.' } },
+    { code: 'cp index.html copy.html', meaning: { pt: 'Copia o arquivo.', en: 'Copies the file.' } },
     { code: 'ls -l', meaning: { pt: 'Confere: os dois arquivos, com o mesmo tamanho.', en: 'Checks: both files, with the same size.' } },
   ],
-  setup: [{ script: 'rm -rf ~/projetos' }],
+  setup: [{ script: 'rm -rf ~/projects' }],
   checks: [
-    { label: { pt: 'A pasta ~/projetos/site existe', en: 'The folder ~/projetos/site exists' }, script: 'test -d ~/projetos/site' },
-    { label: { pt: 'index.html contém "Ola, Linux"', en: 'index.html contains "Ola, Linux"' }, script: 'grep -q "Ola, Linux" ~/projetos/site/index.html' },
-    { label: { pt: 'copia.html é igual ao index.html', en: 'copia.html is the same as index.html' }, script: 'cmp -s ~/projetos/site/index.html ~/projetos/site/copia.html' },
+    { label: { pt: 'A pasta ~/projects/site existe', en: 'The folder ~/projects/site exists' }, script: 'test -d ~/projects/site' },
+    { label: { pt: 'index.html contém "Hello, Linux"', en: 'index.html contains "Hello, Linux"' }, script: 'grep -q "Hello, Linux" ~/projects/site/index.html' },
+    { label: { pt: 'copy.html é igual ao index.html', en: 'copy.html is the same as index.html' }, script: 'cmp -s ~/projects/site/index.html ~/projects/site/copy.html' },
   ],
 }

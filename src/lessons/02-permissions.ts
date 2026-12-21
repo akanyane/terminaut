@@ -1,7 +1,7 @@
 import type { Lesson } from './types.ts'
 
-export const permissoes: Lesson = {
-  id: 'permissoes',
+export const permissions: Lesson = {
+  id: 'permissions',
   title: { pt: 'Permissões', en: 'Permissions' },
   goal: {
     pt: 'Ler as permissões de um arquivo, mudá-las com números ou letras e rodar um script.',
@@ -31,7 +31,7 @@ export const permissoes: Lesson = {
       shortFor: 'list, long format',
       gloss: { pt: 'listar, formato longo' },
       summary: { pt: 'Mostra as permissões, o dono e o grupo de cada arquivo.', en: 'Shows each file\'s permissions, owner and group.' },
-      examples: [{ code: 'ls -l ~/cofre', meaning: { pt: 'Mostra os detalhes dos arquivos do cofre.', en: 'Shows the details of the files in the vault.' } }],
+      examples: [{ code: 'ls -l ~/vault', meaning: { pt: 'Mostra os detalhes dos arquivos do cofre.', en: 'Shows the details of the files in the vault.' } }],
     },
     {
       name: 'chmod',
@@ -44,8 +44,8 @@ export const permissoes: Lesson = {
         { flag: 'u+x', meaning: { pt: 'Só para o dono. Use `u` (dono), `g` (grupo), `o` (outros) ou `a` (todos).', en: 'Only for the owner. Use `u` (user), `g` (group), `o` (others) or `a` (all).' } },
       ],
       examples: [
-        { code: 'chmod 644 nota.txt', meaning: { pt: 'Dono lê e escreve; os outros só leem.', en: 'Owner reads and writes; everyone else only reads.' } },
-        { code: 'chmod o-r nota.txt', meaning: { pt: 'Tira a leitura dos outros.', en: 'Removes read access for others.' } },
+        { code: 'chmod 644 note.txt', meaning: { pt: 'Dono lê e escreve; os outros só leem.', en: 'Owner reads and writes; everyone else only reads.' } },
+        { code: 'chmod o-r note.txt', meaning: { pt: 'Tira a leitura dos outros.', en: 'Removes read access for others.' } },
       ],
     },
     {
@@ -53,7 +53,7 @@ export const permissoes: Lesson = {
       shortFor: 'status',
       gloss: { pt: 'situação' },
       summary: { pt: 'Mostra tudo sobre um arquivo, inclusive as permissões em número.', en: 'Shows everything about a file, including its permissions as a number.' },
-      examples: [{ code: 'stat -c %a nota.txt', meaning: { pt: 'Mostra só o número das permissões, como `644`.', en: 'Prints just the permission number, like `644`.' } }],
+      examples: [{ code: 'stat -c %a note.txt', meaning: { pt: 'Mostra só o número das permissões, como `644`.', en: 'Prints just the permission number, like `644`.' } }],
     },
     {
       name: './',
@@ -67,36 +67,36 @@ export const permissoes: Lesson = {
   ],
   tasks: [
     {
-      text: { pt: 'Deixe `~/cofre/segredo.txt` legível e editável só por você (permissão `600`).', en: 'Make `~/cofre/segredo.txt` readable and writable only by you (permission `600`).' },
+      text: { pt: 'Deixe `~/vault/secret.txt` legível e editável só por você (permissão `600`).', en: 'Make `~/vault/secret.txt` readable and writable only by you (permission `600`).' },
       detail: {
-        pt: 'Hoje ele está como `644`: qualquer usuário da máquina consegue ler a senha. Rode `ls -l ~/cofre` antes e depois para ver a diferença na primeira coluna.',
-        en: 'Right now it is `644`: any user on the machine can read the password. Run `ls -l ~/cofre` before and after to see the first column change.',
+        pt: 'Hoje ele está como `644`: qualquer usuário da máquina consegue ler a senha. Rode `ls -l ~/vault` antes e depois para ver a diferença na primeira coluna.',
+        en: 'Right now it is `644`: any user on the machine can read the password. Run `ls -l ~/vault` before and after to see the first column change.',
       },
     },
     {
-      text: { pt: 'Torne `~/cofre/backup.sh` executável.', en: 'Make `~/cofre/backup.sh` executable.' },
+      text: { pt: 'Torne `~/vault/backup.sh` executável.', en: 'Make `~/vault/backup.sh` executable.' },
       detail: {
         pt: 'Um script é só um arquivo de texto com comandos. Sem a permissão `x`, o sistema recusa rodá-lo com "Permission denied". Pode olhar o conteúdo dele com `cat` antes.',
         en: 'A script is just a text file with commands. Without the `x` permission the system refuses to run it with "Permission denied". You can look at it with `cat` first.',
       },
     },
     {
-      text: { pt: 'Execute o script. Ele vai criar o arquivo `~/cofre/backup.log`.', en: 'Run the script. It will create `~/cofre/backup.log`.' },
+      text: { pt: 'Execute o script. Ele vai criar o arquivo `~/vault/backup.log`.', en: 'Run the script. It will create `~/vault/backup.log`.' },
       detail: {
-        pt: 'Confira com `cat ~/cofre/backup.log`: deve aparecer "backup feito em" seguido da data.',
-        en: 'Check with `cat ~/cofre/backup.log`: it should say "backup feito em" ("backup done at") followed by the date.',
+        pt: 'Confira com `cat ~/vault/backup.log`: deve aparecer "backup done at" seguido da data.',
+        en: 'Check with `cat ~/vault/backup.log`: it should say "backup done at" followed by the date.',
       },
     },
   ],
   hints: [
-    { pt: 'Entre na pasta primeiro: `cd ~/cofre`.', en: 'Move into the folder first: `cd ~/cofre`.' },
+    { pt: 'Entre na pasta primeiro: `cd ~/vault`.', en: 'Move into the folder first: `cd ~/vault`.' },
     { pt: 'Para o `600`, some só leitura e escrita para o dono: 4 + 2 = 6. Grupo e outros ficam com 0.', en: 'For `600`, add read and write for the owner only: 4 + 2 = 6. Group and others get 0.' },
     { pt: 'Se aparecer "Permission denied" ao rodar o script, ele ainda não tem o `x`.', en: 'If you get "Permission denied" when running the script, it does not have `x` yet.' },
   ],
   solution: [
-    { code: 'cd ~/cofre', meaning: { pt: 'Entra no cofre.', en: 'Moves into the vault.' } },
+    { code: 'cd ~/vault', meaning: { pt: 'Entra no cofre.', en: 'Moves into the vault.' } },
     { code: 'ls -l', meaning: { pt: 'Vê as permissões atuais: os dois arquivos estão `-rw-r--r--`.', en: 'Looks at the current permissions: both files are `-rw-r--r--`.' } },
-    { code: 'chmod 600 segredo.txt', meaning: { pt: 'Só o dono lê e escreve.', en: 'Only the owner reads and writes.' } },
+    { code: 'chmod 600 secret.txt', meaning: { pt: 'Só o dono lê e escreve.', en: 'Only the owner reads and writes.' } },
     { code: 'chmod +x backup.sh', meaning: { pt: 'Adiciona a permissão de execução.', en: 'Adds the execute permission.' } },
     { code: './backup.sh', meaning: { pt: 'Roda o script da pasta atual.', en: 'Runs the script from the current folder.' } },
     { code: 'cat backup.log', meaning: { pt: 'Confere o resultado.', en: 'Checks the result.' } },
@@ -104,16 +104,16 @@ export const permissoes: Lesson = {
   setup: [
     {
       script: [
-        'rm -rf ~/cofre && mkdir ~/cofre',
-        "echo 'senha=1234' > ~/cofre/segredo.txt && chmod 644 ~/cofre/segredo.txt",
-        'printf \'#!/bin/sh\\necho "backup feito em $(date)" > ~/cofre/backup.log\\n\' > ~/cofre/backup.sh',
-        'chmod 644 ~/cofre/backup.sh',
+        'rm -rf ~/vault && mkdir ~/vault',
+        "echo 'password=1234' > ~/vault/secret.txt && chmod 644 ~/vault/secret.txt",
+        'printf \'#!/bin/sh\\necho "backup done at $(date)" > ~/vault/backup.log\\n\' > ~/vault/backup.sh',
+        'chmod 644 ~/vault/backup.sh',
       ].join('\n'),
     },
   ],
   checks: [
-    { label: { pt: 'segredo.txt tem permissão 600', en: 'segredo.txt has permission 600' }, script: 'test "$(stat -c %a ~/cofre/segredo.txt)" = 600' },
-    { label: { pt: 'backup.sh é executável', en: 'backup.sh is executable' }, script: 'test -x ~/cofre/backup.sh' },
-    { label: { pt: 'O backup foi feito', en: 'The backup was made' }, script: 'grep -q "backup feito" ~/cofre/backup.log' },
+    { label: { pt: 'secret.txt tem permissão 600', en: 'secret.txt has permission 600' }, script: 'test "$(stat -c %a ~/vault/secret.txt)" = 600' },
+    { label: { pt: 'backup.sh é executável', en: 'backup.sh is executable' }, script: 'test -x ~/vault/backup.sh' },
+    { label: { pt: 'O backup foi feito', en: 'The backup was made' }, script: 'grep -q "backup done" ~/vault/backup.log' },
   ],
 }

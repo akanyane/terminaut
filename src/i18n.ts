@@ -3,7 +3,7 @@ import { useState } from 'react'
 export type Lang = 'pt' | 'en'
 export type Text = Record<Lang, string>
 
-const KEY = 'terminauta:lang'
+const KEY = 'terminaut:lang'
 
 function initialLang(): Lang {
   const saved = localStorage.getItem(KEY)
@@ -11,7 +11,7 @@ function initialLang(): Lang {
   return navigator.language.toLowerCase().startsWith('pt') ? 'pt' : 'en'
 }
 
-/** Idioma da interface, guardado no navegador. Na primeira visita segue o idioma do navegador. */
+/** The interface language, saved in the browser. On the first visit it follows the browser's language. */
 export function useLang() {
   const [lang, setLang] = useState<Lang>(initialLang)
   const change = (next: Lang) => {
@@ -22,7 +22,7 @@ export function useLang() {
   return [lang, change] as const
 }
 
-/** Textos da interface (o conteúdo das lições fica em src/lessons/). */
+/** Interface strings (lesson content lives in src/lessons/). */
 export const UI = {
   progress: { pt: '{done} de {total} lições concluídas', en: '{done} of {total} lessons completed' },
   ready: { pt: 'Debian 13 ligado em {s} s, no seu navegador', en: 'Debian 13 booted in {s} s, in your browser' },
@@ -70,7 +70,7 @@ export const UI = {
   },
 } satisfies Record<string, Text>
 
-/** Traduz e preenche {variáveis}. */
+/** Translates and fills in {variables}. */
 export function t(text: Text, lang: Lang, vars: Record<string, string | number> = {}) {
   return text[lang].replace(/\{(\w+)\}/g, (_, k: string) => String(vars[k] ?? `{${k}}`))
 }

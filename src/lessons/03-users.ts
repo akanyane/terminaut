@@ -1,7 +1,7 @@
 import type { Lesson } from './types.ts'
 
-export const usuarios: Lesson = {
-  id: 'usuarios',
+export const users: Lesson = {
+  id: 'users',
   title: { pt: 'Usuários e grupos', en: 'Users and groups' },
   goal: {
     pt: 'Agir como administrador com `sudo`, criar usuários e grupos e colocar um usuário num grupo.',
@@ -38,14 +38,14 @@ export const usuarios: Lesson = {
       gloss: { pt: 'adicionar usuário' },
       summary: { pt: 'Cria um usuário.', en: 'Creates a user.' },
       options: [{ flag: '-m', meaning: { pt: '*make home*: cria também a pasta pessoal em `/home/NOME`. Sem ela, o usuário fica sem pasta.', en: 'make home: also creates the home folder at `/home/NAME`. Without it, the user has no folder.' } }],
-      examples: [{ code: 'sudo useradd -m joao', meaning: { pt: 'Cria o usuário `joao` com `/home/joao`.', en: 'Creates the user `joao` with `/home/joao`.' } }],
+      examples: [{ code: 'sudo useradd -m alex', meaning: { pt: 'Cria o usuário `alex` com `/home/alex`.', en: 'Creates the user `alex` with `/home/alex`.' } }],
     },
     {
       name: 'groupadd',
       shortFor: 'group add',
       gloss: { pt: 'adicionar grupo' },
       summary: { pt: 'Cria um grupo.', en: 'Creates a group.' },
-      examples: [{ code: 'sudo groupadd suporte', meaning: { pt: 'Cria o grupo `suporte`.', en: 'Creates the group `suporte`.' } }],
+      examples: [{ code: 'sudo groupadd support', meaning: { pt: 'Cria o grupo `support`.', en: 'Creates the group `support`.' } }],
     },
     {
       name: 'usermod',
@@ -56,7 +56,7 @@ export const usuarios: Lesson = {
         { flag: '-G', meaning: { pt: '*groups*: define os grupos extras do usuário.', en: 'groups: sets the user\'s extra groups.' } },
         { flag: '-a', meaning: { pt: '*append*: junto com `-G`, **acrescenta** o grupo. Sem o `-a`, o usuário sai de todos os outros grupos!', en: 'append: with `-G`, **adds** the group. Without `-a`, the user is removed from every other group!' } },
       ],
-      examples: [{ code: 'sudo usermod -aG suporte joao', meaning: { pt: 'Coloca o `joao` no grupo `suporte`, sem tirá-lo dos outros.', en: 'Adds `joao` to `suporte`, keeping his other groups.' } }],
+      examples: [{ code: 'sudo usermod -aG support alex', meaning: { pt: 'Coloca `alex` no grupo `support`, sem tirar dos outros.', en: 'Adds `alex` to `support`, keeping their other groups.' } }],
     },
     {
       name: 'id',
@@ -65,7 +65,7 @@ export const usuarios: Lesson = {
       summary: { pt: 'Mostra o número de um usuário (uid) e os grupos dele.', en: 'Shows a user\'s number (uid) and groups.' },
       examples: [
         { code: 'id', meaning: { pt: 'Mostra você mesmo.', en: 'Shows yourself.' } },
-        { code: 'id joao', meaning: { pt: 'Mostra outro usuário. Se ele não existir, diz "no such user".', en: 'Shows another user. If it does not exist, it says "no such user".' } },
+        { code: 'id alex', meaning: { pt: 'Mostra outro usuário. Se ele não existir, diz "no such user".', en: 'Shows another user. If it does not exist, it says "no such user".' } },
       ],
     },
     {
@@ -73,7 +73,7 @@ export const usuarios: Lesson = {
       shortFor: 'get entries',
       gloss: { pt: 'obter registros' },
       summary: { pt: 'Consulta as listas do sistema, como a de usuários (`passwd`) e a de grupos (`group`).', en: 'Looks up system lists, such as users (`passwd`) and groups (`group`).' },
-      examples: [{ code: 'getent group suporte', meaning: { pt: 'Mostra o grupo e, no fim da linha, quem faz parte dele.', en: 'Shows the group and, at the end of the line, who is in it.' } }],
+      examples: [{ code: 'getent group support', meaning: { pt: 'Mostra o grupo e, no fim da linha, quem faz parte dele.', en: 'Shows the group and, at the end of the line, who is in it.' } }],
     },
   ],
   tasks: [
